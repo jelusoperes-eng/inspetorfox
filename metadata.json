@@ -1,0 +1,6 @@
+{
+  "name": "ESTUDO PCMG",
+  "description": "Plataforma tática de preparação ativa para concursos da Polícia Civil de Minas Gerais (PCMG) com o tutor IA Inspetor FOX, banco de questões padrão FGV/MG, simulados completos e revisão espaçada.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

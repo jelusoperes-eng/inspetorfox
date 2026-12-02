@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Conta privada do aluno ou administrador, contendo credenciais de acesso aprovacao e preferencias.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "bio": { "type": "string", "maxLength": 280 },
+        "avatarUrl": { "type": "string", "maxLength": 250000 },
+        "cargoAlvo": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "horasPorDia": { "type": "number" },
+        "turnoHorario": { "type": "string", "maxLength": 10 },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "onboardingDone": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "displayName", "role", "status", "onboardingDone", "createdAt", "updatedAt"]
+    },
+    "RankingEntry": {
+      "title": "RankingEntry",
+      "description": "Entrada publica do Ranking Tatico dos Aventureiros sem dados sensiveis (sem e-mail).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "avatarUrl": { "type": "string", "maxLength": 250000 },
+        "bio": { "type": "string", "maxLength": 280 },
+        "cargoAlvo": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "questionsAnswered": { "type": "number" },
+        "questionsCorrect": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "studyDaysCount": { "type": "number" },
+        "totalStudySeconds": { "type": "number" },
+        "tacticalLevel": { "type": "number" },
+        "tacticalClass": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "weeklyBadgeTitle": { "type": "string", "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "questionsAnswered", "questionsCorrect", "streakDays", "studyDaysCount", "tacticalLevel", "tacticalClass", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Registro de administrador autorizado da plataforma.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Contas privadas e status de aprovacao de cada usuario."
+    },
+    "/ranking/{entryId}": {
+      "schema": { "$ref": "#/entities/RankingEntry" },
+      "description": "Classificacao competitiva publica dos aventureiros aprovados."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Lista de administradores autorizados."
+    }
+  }
+}
